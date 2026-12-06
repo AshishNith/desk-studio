@@ -8,7 +8,7 @@ The site lives in `site/` and is plain HTML, CSS and JavaScript: no build step, 
 | `site/safe.html` | "Is it safe?": everything the app does, how to check a download, privacy |
 | `site/404.html` | Not-found page |
 | `site/css/style.css`, `site/js/main.js` | All styling and the small demos (live clock, scene switcher, taskbar styler) |
-| `site/img/` | Screenshots and wallpaper scenes as WebP, taken from the app itself |
+| `site/img/` | Screenshots taken from the app itself, plus real CC0 photographs (credited in `docs/PHOTO-CREDITS.md`) as WebP. No AI-generated pictures. |
 | `site/og.jpg`, icons | Share picture and favicons, drawn by `tools/make-site-assets.ps1` |
 
 ## Preview it on your PC
@@ -24,7 +24,7 @@ Then open <http://127.0.0.1:8123/>. (Opening the files directly also works, but 
 The pictures are made by the app, so they never go out of date by hand. From a clean copy of the source (a folder with no `settings.json`, so no personal data is drawn):
 
 1. Switch off the cards that show real information in the demo by creating a `settings.json` next to `desk-widgets.ps1`: `{"Enabled":{"Stats":false,"Storage":false,"TopProcs":false,"Volume":false}}`. Delete it afterwards.
-2. Set `DESK_PREVIEW_WALLPAPER` to a stock picture from `assets\` so your own wallpaper is not drawn into the previews.
+2. Set `DESK_PREVIEW_WALLPAPER` to a photo (for example one of the CC0 photos in `site/img/`) so your own wallpaper is not drawn into the previews. The snapshot paints it behind the widgets with a soft shade for readability.
 3. Run `desk-widgets.ps1 -Snapshot -SnapshotPath <folder>\shot.png`. It writes `shot.png` plus one `shot-dashboard-<Page>.png` per dashboard page. Scenes come from `desk-wallpaper.ps1 -Snapshot -Scene NightCamp|Flow [-Palette ...] -SnapshotPath ...` (1920x1080).
 4. Convert to WebP into `site/img/` (for example with `ffmpeg -i in.png -c:v libwebp -quality 85 out.webp`) and look at every picture before committing: no real drive names, apps, names or paths.
 5. `powershell -File tools\make-site-assets.ps1` redraws the share picture and the icons.

@@ -923,6 +923,11 @@ if ($Snapshot) {
     $wa = New-Object Windows.Rect -ArgumentList 0, 0, $W, $H
     $cv = New-Object Windows.Controls.Canvas; $cv.Width = $W; $cv.Height = $H
     $cv.Background = New-Grad @('#FF050A1C', '#FF0A1433', '#FF1A1A3E', '#FF5A2F45') @(0, 0.55, 0.8, 1) 0 0 0 1
+    if ($env:DESK_PREVIEW_WALLPAPER -and (Test-Path $env:DESK_PREVIEW_WALLPAPER)) {   # previews can use a stock picture instead of the built-in gradient
+        $bi = New-Object Windows.Media.Imaging.BitmapImage; $bi.BeginInit(); $bi.CacheOption = 'OnLoad'; $bi.UriSource = New-Object Uri $env:DESK_PREVIEW_WALLPAPER; $bi.EndInit()
+        $ib = New-Object Windows.Media.ImageBrush; $ib.ImageSource = $bi; $ib.Stretch = 'UniformToFill'; $cv.Background = $ib
+        $sh = New-Object Windows.Shapes.Rectangle; $sh.Width = $W; $sh.Height = $H; $sh.Fill = New-Object Windows.Media.SolidColorBrush ([Windows.Media.Color]::FromArgb(105, 10, 10, 34)); [void]$cv.Children.Add($sh)   # soft shade so the white text stays readable
+    }
     $script:NoNet = $true
     $script:wx.Hours = @(12.1, 11.8, 11.5, 11.2, 11.0, 11.1, 11.6, 12.4, 13.6, 14.9, 16.4, 17.8, 18.9, 19.7, 20.2, 20.0, 19.1, 17.8, 16.4, 15.2, 14.4, 13.8, 13.2, 12.7); $script:wx.City = 'Sample city'; $script:wx.Temp = 14.4; $script:wx.Code = 3; $script:wx.IsDay = 1; $script:wx.Hi = 20.2; $script:wx.Lo = 12.1
     Set-DemoData
