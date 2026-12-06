@@ -1,6 +1,7 @@
 # Desk Island: a Dynamic Island at the top of the screen. Original code.
 # Normal user program: no admin, no registry writes, nothing recorded or sent anywhere. It reads what Windows already knows:
-# the current media session, the volume, battery, network up/down, and that "something was copied" (never the content).
+# the current media session, the volume (main and per app, the same numbers the Windows Volume Mixer shows), battery, network up/down,
+# and that "something was copied" (never the content).
 # The widgets start and stop it (settings.json "Island"); it can also be run on its own.
 #
 #   desk-island.ps1             start (a second launch does nothing)
@@ -28,7 +29,7 @@ function Import-Island {
         (Get-ChildItem "$gac\System.Runtime" -Recurse -Filter System.Runtime.dll | Select-Object -First 1).FullName,
         (Get-ChildItem "$gac\System.Runtime.InteropServices.WindowsRuntime" -Recurse -Filter *.dll | Select-Object -First 1).FullName,
         [Windows.Window].Assembly.Location, [Windows.UIElement].Assembly.Location, [Windows.Point].Assembly.Location, [Xaml.XamlReader].Assembly.Location,
-        'System.dll', 'System.Core.dll')
+        'System.dll', 'System.Core.dll', 'System.Drawing.dll')
     $code = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'island\Island.cs'))
     $dll = Get-NativeDll 'island' $code $refs
     if ($dll) { return [Reflection.Assembly]::LoadFrom($dll).GetType('Island', $true) }
@@ -42,9 +43,16 @@ function Import-Island {
 
 $cfgFile = Join-Path $DataDir 'island.json'
 function Get-ICfg {
-    $c = @{ OverApps = 'tuck'; Volume = $true; Copied = $true; Track = $true }
+    $c = @{ OverApps = 'tuck'; Volume = $true; Copied = $true; Track = $true; Swipe = $true; PageNow = $true; PageToday = $true; PageMixer = $true; PageQuick = $true }
     if (Test-Path $cfgFile) { try { $j = Get-Content $cfgFile -Raw | ConvertFrom-Json; foreach ($k in @($c.Keys)) { if ($null -ne $j.$k) { $c[$k] = $j.$k } } } catch { } }
     $c
+}
+
+# the open island's screens, as the comma list the island wants (at least one stays on)
+function Get-PageCsv($c) {
+    $p = @(); foreach ($k in 'Now', 'Today', 'Mixer', 'Quick') { if ($c."Page$k") { $p += $k.ToLower() } }
+    if ($p.Count -eq 0) { $p = @('now') }
+    $p -join ','
 }
 
 if ($Test) { $t = Import-Island; $t.GetMethod('Probe').Invoke($null, @(5000)); return }
@@ -66,6 +74,7 @@ try {
     $island.BaseDir = $PSScriptRoot; $island.LogPath = $logFile
     $c = Get-ICfg
     $island.OverApps = [string]$c.OverApps; $island.ShowVolume = [bool]$c.Volume; $island.ShowCopied = [bool]$c.Copied; $island.ShowTrack = [bool]$c.Track
+    $island.PageList = (Get-PageCsv $c); $island.Swipe = [bool]$c.Swipe
     $island.Begin()
     $script:stamp = $(if (Test-Path $cfgFile) { (Get-Item $cfgFile).LastWriteTimeUtc } else { [DateTime]::MinValue })
     $started = Get-Date
@@ -76,7 +85,7 @@ try {
             if ($stopEvt.WaitOne(0) -or ($Seconds -gt 0 -and ((Get-Date) - $started).TotalSeconds -ge $Seconds)) { $app.Shutdown() }
             if (Test-Path $cfgFile) {                                    # the dashboard changed a switch
                 $s = (Get-Item $cfgFile).LastWriteTimeUtc
-                if ($s -ne $script:stamp) { $script:stamp = $s; $n = Get-ICfg; $island.Settings([string]$n.OverApps, [bool]$n.Volume, [bool]$n.Copied, [bool]$n.Track) }
+                if ($s -ne $script:stamp) { $script:stamp = $s; $n = Get-ICfg; $island.Settings([string]$n.OverApps, [bool]$n.Volume, [bool]$n.Copied, [bool]$n.Track, (Get-PageCsv $n), [bool]$n.Swipe) }
             }
         } catch { Add-Content $logFile ("{0:s} {1}" -f (Get-Date), $_) }
     })
