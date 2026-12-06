@@ -332,3 +332,10 @@ td { color: #3b414d; }
   .bl .w { opacity: 1; filter: none; transform: none; }
   .wall.rv .demo { clip-path: none; }
 }
+
+/* guide links */
+.cols3 h3 a, .cols4 h3 a { transition: color .2s; }
+.cols3 h3 a:hover, .cols4 h3 a:hover { color: var(--accent); }
+.prose .ticks { margin: 18px 0; }
+.prose .ticks li { color: #3b414d; }
+.prose h2:first-child { margin-top: 56px; }

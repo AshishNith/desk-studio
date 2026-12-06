@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desk Studio · Make Windows yours</title>
-<meta name="description" content="Desk Studio is a free, open-source Windows customizer: widgets, live wallpaper, icon theme, a styled taskbar, a Dock, window animations and glass. No account, no telemetry.">
+<title>Desk Studio: Free Windows 11 Customizer &amp; Widgets</title>
+<meta name="description" content="Free, open-source Windows 11 customizer: desktop widgets, live wallpaper, taskbar styles, a Dock and Dynamic Island. No account, no telemetry.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://ashishnith.github.io/desk-studio/">
 <meta name="theme-color" content="#eef1f4">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Desk Studio">
-<meta property="og:title" content="Desk Studio · Make Windows yours">
-<meta property="og:description" content="Widgets, live wallpaper, icon theme, taskbar styling, Dock and window glass in one simple, free and open-source app for Windows.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Desk Studio: Free Windows 11 Customizer">
+<meta property="og:description" content="Desktop widgets, live wallpaper, taskbar styles, a Dock and Dynamic Island in one simple, free and open-source Windows 11 app.">
 <meta property="og:url" content="https://ashishnith.github.io/desk-studio/">
 <meta property="og:image" content="https://ashishnith.github.io/desk-studio/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Desk Studio, a free Windows 11 customizer">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Desk Studio: Free Windows 11 Customizer">
+<meta name="twitter:description" content="Desktop widgets, live wallpaper, taskbar styles, a Dock and Dynamic Island in one free, open-source Windows 11 app.">
+<meta name="twitter:image" content="https://ashishnith.github.io/desk-studio/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,7 +30,125 @@
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.remove('no-js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desk Studio","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 11","description":"A free, open-source Windows customizer: widgets, live wallpaper, icon theme, taskbar styling, Dock, window animations and glass.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","url":"https://ashishnith.github.io/desk-studio/"}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://ashishnith.github.io/desk-studio/#website",
+   "url": "https://ashishnith.github.io/desk-studio/",
+   "name": "Desk Studio",
+   "description": "Free, open-source Windows 11 customizer.",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://ashishnith.github.io/desk-studio/#app",
+   "name": "Desk Studio",
+   "alternateName": "Desk Studio Windows customizer",
+   "applicationCategory": "DesktopEnhancementApplication",
+   "operatingSystem": "Windows 11",
+   "softwareVersion": "1.0.1",
+   "isAccessibleForFree": true,
+   "description": "A free, open-source Windows 11 customizer: desktop widgets, live wallpaper, icon theme, taskbar styling, a Dock, Dynamic Island, window animations and glass.",
+   "featureList": [
+    "Desktop widgets: weather, notes, to-do, focus timer, world clocks, countdown, clipboard history",
+    "Live wallpaper scenes or your own video",
+    "Taskbar styles: clear, tinted, frosted, acrylic",
+    "Dock",
+    "Dynamic Island with swipeable screens and per-app volume",
+    "Icon theme with restore",
+    "Window animations and app glass"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "license": "https://opensource.org/licenses/MIT",
+   "url": "https://ashishnith.github.io/desk-studio/",
+   "downloadUrl": "https://github.com/AshishNith/desk-studio/releases/latest",
+   "codeRepository": "https://github.com/AshishNith/desk-studio",
+   "screenshot": "https://ashishnith.github.io/desk-studio/img/desktop.webp",
+   "image": "https://ashishnith.github.io/desk-studio/og.jpg",
+   "author": {
+    "@type": "Person",
+    "name": "AshishNith",
+    "url": "https://github.com/AshishNith"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Desk Studio really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It is free and open source under the MIT license. There are no ads, no account and no paid tier."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Windows or my antivirus warned me. Is that normal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For this beta, yes. The installer isn't code-signed yet, so Windows shows \"Unknown publisher\", and some antivirus tools distrust apps that run PowerShell scripts without a window. Check the file's SHA-256 against the one on the release page, and if your antivirus flags it, please report it. We send every release to the antivirus vendors as a false positive. Here is everything the app does."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need administrator rights?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It installs into your own user profile and only changes settings for your own Windows user."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I undo everything?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Switch a part off on the Home page and it puts back what it changed. The icon theme has its own Restore button, and Uninstall in Settings > Apps removes the app and puts the taskbar, animations, app glass and original icons back."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it slow my PC down?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each part runs only when its switch is on, and the live wallpaper pauses while windows cover it. Switch off anything you don't use. This is a beta, so if something feels heavy, tell us which part."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which versions of Windows does it work on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It was built and tested on Windows 11. Windows 10 hasn't been tested yet, so some parts may not look or work the same there."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it collect any data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. There is no account, no analytics and no crash reporting. The weather widget asks Open-Meteo for the forecast of the city you chose, and that is the only internet request. Your settings stay in %APPDATA%\\Desk Studio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use my own video as a wallpaper?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Choose \"Your video\" on the Wallpaper page and pick an MP4 or WMV file. It loops without sound."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 </head>
 <body>
@@ -61,7 +185,7 @@
   </div>
   <div class="wrap">
     <h1 class="bl">Make Windows <em>yours.</em></h1>
-    <p class="lede rv" style="--d:.15s">Widgets, live wallpaper, icon themes, a styled taskbar, a Dock and glass windows. One simple app, with a live preview for every option.</p>
+    <p class="lede rv" style="--d:.15s">Desk Studio is a free, open-source Windows 11 customizer: desktop widgets, live wallpaper, icon themes, a styled taskbar, a Dock and a Dynamic Island in one simple app, with a live preview for every option.</p>
     <div class="cta rv" style="--d:.25s">
       <a class="btn primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download the beta</a>
       <a class="btn" href="https://github.com/AshishNith/desk-studio" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>View on GitHub</a>
@@ -294,7 +418,7 @@
       </div>
     </div>
     <div class="rv" style="--d:.12s">
-      <div class="code" id="code"><button class="copy-btn" id="copy" type="button">Copy</button><span class="c"># build the installer yourself</span><br><span class="p">&gt; </span>git clone https://github.com/AshishNith/desk-studio.git<br><span class="p">&gt; </span>cd desk-studio<br><span class="p">&gt; </span>powershell -ExecutionPolicy Bypass -File build.ps1<br><br><span class="c"># check a download against the published fingerprint</span><br><span class="p">&gt; </span>Get-FileHash .\DeskStudio-Setup-1.0.0.exe -Algorithm SHA256</div>
+      <div class="code" id="code"><button class="copy-btn" id="copy" type="button">Copy</button><span class="c"># build the installer yourself</span><br><span class="p">&gt; </span>git clone https://github.com/AshishNith/desk-studio.git<br><span class="p">&gt; </span>cd desk-studio<br><span class="p">&gt; </span>powershell -ExecutionPolicy Bypass -File build.ps1<br><br><span class="c"># check a download against the published fingerprint</span><br><span class="p">&gt; </span>Get-FileHash .\DeskStudio-Setup-1.0.1.exe -Algorithm SHA256</div>
     </div>
   </div>
 </section>
@@ -315,6 +439,22 @@
       <li class="rv" style="--d:.16s"><b>Open Desk Studio</b>Find it in the Start menu and switch on the parts you like.</li>
     </ol>
     <p class="sha">Windows 11 · built and tested on Windows 11, Windows 10 not tested yet · each release lists its SHA-256 fingerprint</p>
+  </div>
+</section>
+
+<!-- ================= guides ================= -->
+<section class="sec" id="guides">
+  <div class="wrap">
+    <h2 class="bl big">Guides.</h2>
+    <p class="lede rv" style="margin-top:26px">Short, honest write-ups of what Desk Studio does, and when another tool may suit you better.</p>
+    <div class="cols3">
+      <div class="rv"><h3><a href="windows-11-customization.html">Windows 11 customization</a></h3><p>Everything you can change with one free app, and how to undo it.</p></div>
+      <div class="rv" style="--d:.08s"><h3><a href="windows-11-live-wallpaper.html">Live wallpaper for Windows 11</a></h3><p>Animated scenes or your own video, without touching your wallpaper picture.</p></div>
+      <div class="rv" style="--d:.16s"><h3><a href="windows-11-transparent-taskbar.html">Transparent taskbar</a></h3><p>Clear, tinted, frosted or acrylic, with the icons left or centred.</p></div>
+      <div class="rv"><h3><a href="dynamic-island-windows.html">Dynamic Island for Windows</a></h3><p>A swipeable pill at the top of the screen, with a volume slider for every app.</p></div>
+      <div class="rv" style="--d:.08s"><h3><a href="rainmeter-alternative.html">Rainmeter alternative</a></h3><p>Where Desk Studio is simpler than Rainmeter, and where Rainmeter is better.</p></div>
+      <div class="rv" style="--d:.16s"><h3><a href="safe.html">Is Desk Studio safe?</a></h3><p>Everything it does on your PC, and how to check your download.</p></div>
+    </div>
   </div>
 </section>
 
@@ -348,6 +488,11 @@
         <a href="https://github.com/AshishNith/desk-studio" rel="noopener">GitHub</a>
         <a href="https://github.com/AshishNith/desk-studio/releases" rel="noopener">Releases</a>
         <a href="https://github.com/AshishNith/desk-studio/issues" rel="noopener">Issues</a>
+        <a href="windows-11-customization.html">Windows 11 customization</a>
+        <a href="windows-11-live-wallpaper.html">Live wallpaper</a>
+        <a href="windows-11-transparent-taskbar.html">Transparent taskbar</a>
+        <a href="dynamic-island-windows.html">Dynamic Island</a>
+        <a href="rainmeter-alternative.html">Rainmeter alternative</a>
         <a href="safe.html">Is it safe?</a>
         <a href="https://github.com/AshishNith/desk-studio/blob/main/LICENSE" rel="noopener">MIT license</a>
         <a href="https://github.com/AshishNith/desk-studio/blob/main/docs/PHOTO-CREDITS.md" rel="noopener">Photo credits</a>

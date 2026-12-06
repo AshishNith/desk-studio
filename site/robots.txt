@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashishnith.github.io/desk-studio/sitemap.xml

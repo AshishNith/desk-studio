@@ -1,0 +1,16 @@
+# Desk Studio
+
+> Desk Studio is a free, open-source (MIT) Windows 11 customizer: desktop widgets, live wallpaper, taskbar styles, a Dock, a Dynamic Island, an icon theme, window animations and app glass. It installs for the current user only, needs no administrator rights, sends no telemetry, and every change can be undone. It is an early beta, built and tested on Windows 11.
+
+## Main pages
+- [Home](https://ashishnith.github.io/desk-studio/): what Desk Studio does, with demos of the live wallpaper and the taskbar styles
+- [Windows 11 customization](https://ashishnith.github.io/desk-studio/windows-11-customization.html): everything you can change with one app
+- [Live wallpaper for Windows 11](https://ashishnith.github.io/desk-studio/windows-11-live-wallpaper.html): built-in scenes or your own MP4 or WMV video
+- [Transparent taskbar for Windows 11](https://ashishnith.github.io/desk-studio/windows-11-transparent-taskbar.html): clear, tinted, frosted and acrylic styles
+- [Dynamic Island for Windows 11](https://ashishnith.github.io/desk-studio/dynamic-island-windows.html): swipeable screens and per-app volume
+- [Rainmeter alternative](https://ashishnith.github.io/desk-studio/rainmeter-alternative.html): honest comparison with Rainmeter
+- [Is it safe?](https://ashishnith.github.io/desk-studio/safe.html): everything the app does on your PC, and how to check your download
+
+## Source and downloads
+- [GitHub repository](https://github.com/AshishNith/desk-studio)
+- [Releases](https://github.com/AshishNith/desk-studio/releases)

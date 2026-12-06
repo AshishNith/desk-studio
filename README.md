@@ -1,6 +1,8 @@
-# Desk Studio
+# Desk Studio: a free Windows 11 customizer
 
-Customize your Windows desktop from one simple app: widgets, a clock, live wallpaper, an icon theme, a styled taskbar, a Dock, window animations, glass for app windows, a Jarvis-style HUD and a Dynamic Island. Each option has a live preview, and every change can be undone.
+**Website and guides: <https://ashishnith.github.io/desk-studio/>**
+
+Desk Studio is a free, open-source Windows 11 customizer. Customize your Windows desktop from one simple app: widgets, a clock, live wallpaper, an icon theme, a styled taskbar, a Dock, window animations, glass for app windows, a Jarvis-style HUD and a Dynamic Island. Each option has a live preview, and every change can be undone.
 
 Free and open source (MIT). No account, no telemetry, no administrator rights.
 
