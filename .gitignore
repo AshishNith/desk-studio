@@ -1,0 +1,22 @@
+# build output
+dist/
+bin/
+DeskStudio.exe
+*.tmp.dll
+
+# anything personal or generated while running from the source folder
+settings.json
+layout*.json
+weather.json
+todo.json
+dock*.json
+island.json
+jarvis.json
+jarvis-*.txt
+notes.txt
+logo.png
+icon-theme/backup.json
+icon-theme-backup.json
+*.log
+preview*.png
+backup*/
