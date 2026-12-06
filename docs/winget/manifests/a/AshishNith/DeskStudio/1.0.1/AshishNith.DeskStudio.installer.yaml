@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+PackageIdentifier: AshishNith.DeskStudio
+PackageVersion: 1.0.1
+InstallerLocale: en-US
+MinimumOSVersion: 10.0.22000.0
+InstallerType: exe
+Scope: user
+InstallModes:
+- interactive
+- silent
+InstallerSwitches:
+  Silent: /silent /nolaunch
+  SilentWithProgress: /silent /nolaunch
+UpgradeBehavior: install
+ReleaseDate: 2026-12-06
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/AshishNith/desk-studio/releases/download/v1.0.1/DeskStudio-Setup-1.0.1.exe
+  InstallerSha256: 78C4D131B83AC7C7AC19B38A000DC0D951592E20B4CB94F0ABB6A9F39E18228A
+ManifestType: installer
+ManifestVersion: 1.6.0

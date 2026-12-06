@@ -28,11 +28,11 @@ The site lives under `/desk-studio/` on `ashishnith.github.io`. Search engines r
 
 ## You need to do (accounts and approvals)
 
-1. **Google Search Console.** Add the property `https://ashishnith.github.io/desk-studio/` (URL prefix), verify it with the HTML tag method (put the `<meta name="google-site-verification" ...>` tag in `site/index.html`), then submit `sitemap.xml` and use "Request indexing" on the six pages.
+1. **Google Search Console.** Done 2026-12-06: property `https://ashishnith.github.io/desk-studio/` (URL prefix) verified with the HTML file `site/google4a45e9e7155437d3.html` (do not delete it), `sitemap.xml` submitted, indexing requested for the home page, the five guides and `safe.html`. Check back in a few days: Pages > "Why pages aren't indexed", and Performance after 2 to 4 weeks. No Google Analytics on purpose: the site promises no trackers, and Search Console already shows searches, clicks and indexing.
 2. **Bing Webmaster Tools.** Import from Search Console, then submit the sitemap. Bing feeds Copilot and several other engines.
 3. **Links from real places** (the biggest factor for a new site; each should be a real, useful post or listing, not spam):
    - AlternativeTo (list Desk Studio as an alternative to Rainmeter and TranslucentTB), SourceForge, Softpedia and similar directories.
-   - winget and Scoop: a package makes the app installable with one command and creates trusted links. 
+   - winget and Scoop: a package makes the app installable with one command and creates trusted links. winget manifests for 1.0.1 are ready in `docs/winget/`; see `LAUNCH-POSTS.md` for the steps. Ready-to-paste AlternativeTo and Reddit texts are in `LAUNCH-POSTS.md` too.
    - Product Hunt and a "Show HN" post once the beta is stable.
    - Reddit, in the communities where people already ask for this (r/Windows11, r/desktops, r/Rainmeter, r/WindowsCustomization). Follow each community's self-promotion rules and say that you made it.
    - A short demo video on YouTube with the site link in the description (live wallpaper and the Dynamic Island are very visual).

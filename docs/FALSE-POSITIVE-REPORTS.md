@@ -59,6 +59,7 @@ Use the text above, plus the detection name, and attach the installer in the for
 ## Log
 
 - 2026-12-06: emailed CrowdStrike, SentinelOne, Bkav, Arctic Wolf and Trapmine (no ticket IDs yet). Still to do by hand: Malwarebytes forum, Elastic form, SecureAge contact form.
+- 2026-12-06: Arctic Wolf replied with an automatic message asking for the developer name and a contact email; resubmitted with both. SentinelOne's address rejected the mail (policy bounce), so it needs another route.
 
 ## After sending
 

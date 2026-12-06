@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: AshishNith.DeskStudio
+PackageVersion: 1.0.1
+PackageLocale: en-US
+Publisher: AshishNith
+PublisherUrl: https://github.com/AshishNith
+PublisherSupportUrl: https://github.com/AshishNith/desk-studio/issues
+PackageName: Desk Studio
+PackageUrl: https://ashishnith.github.io/desk-studio/
+License: MIT
+LicenseUrl: https://github.com/AshishNith/desk-studio/blob/main/LICENSE
+Copyright: Copyright (c) AshishNith
+ShortDescription: Free Windows 11 customizer with desktop widgets, live wallpaper, taskbar styles, a Dock and a Dynamic Island.
+Description: |-
+  Desk Studio is a free, open-source customizer for Windows 11. It adds desktop widgets, live wallpaper,
+  transparent and acrylic taskbar styles, a macOS-style Dock and a Dynamic Island. It installs per user
+  without administrator rights, has no account and no telemetry, and Uninstall restores the Windows settings
+  it changed.
+Moniker: deskstudio
+Tags:
+- customization
+- desktop-widgets
+- live-wallpaper
+- taskbar
+- windows-11
+- dock
+- dynamic-island
+- rainmeter-alternative
+ReleaseNotesUrl: https://github.com/AshishNith/desk-studio/releases/tag/v1.0.1
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
