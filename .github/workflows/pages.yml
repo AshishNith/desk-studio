@@ -1,0 +1,36 @@
+name: website
+
+# Publishes the website in site/ to GitHub Pages.
+# It stays OFF until you switch it on: set the repository variable SITE_LIVE to "true"
+# (Settings > Secrets and variables > Actions > Variables) and set Settings > Pages > Source to "GitHub Actions".
+# See docs/WEBSITE.md. You can also run it by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ vars.SITE_LIVE == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

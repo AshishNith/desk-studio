@@ -811,6 +811,7 @@ function Show-Dashboard([string]$page = 'Home') {
 function Get-DesktopBrush {
     if ($script:deskBrush) { return $script:deskBrush }
     $cands = @()
+    if ($env:DESK_PREVIEW_WALLPAPER) { $cands += $env:DESK_PREVIEW_WALLPAPER }      # lets screenshots for the website use a stock picture instead of your own wallpaper
     try { $wp = (Get-ItemProperty 'HKCU:\Control Panel\Desktop' -Name WallPaper -ErrorAction Stop).WallPaper; if ($wp) { $cands += $wp } } catch { }
     $cands += (Join-Path $env:APPDATA 'Microsoft\Windows\Themes\TranscodedWallpaper'), (Join-Path $PSScriptRoot 'assets\wall-nightcamp.png')
     foreach ($p in $cands) {

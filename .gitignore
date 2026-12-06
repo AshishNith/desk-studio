@@ -20,3 +20,11 @@ icon-theme-backup.json
 *.log
 preview*.png
 backup*/
+
+# screenshot helpers written when drawing previews
+jarvis/preview-*
+island/preview*.png
+preview*.png
+
+# local tool settings
+.claude/

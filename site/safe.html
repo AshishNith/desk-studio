@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Desk Studio safe? · Desk Studio</title>
+<meta name="description" content="Everything Desk Studio does on your PC: no administrator rights, no telemetry, every change reversible. How to check your download, and why Windows or your antivirus may warn you.">
+<link rel="canonical" href="https://ashishnith.github.io/desk-studio/safe.html">
+<meta name="theme-color" content="#07070a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Desk Studio">
+<meta property="og:title" content="Is Desk Studio safe?">
+<meta property="og:description" content="Everything Desk Studio does on your PC, and how to check your download.">
+<meta property="og:url" content="https://ashishnith.github.io/desk-studio/safe.html">
+<meta property="og:image" content="https://ashishnith.github.io/desk-studio/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.remove('no-js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav scrolled" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="Desk Studio, home"><img src="apple-touch-icon.png" width="30" height="30" alt="">Desk Studio</a>
+    <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#more">Features</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="https://github.com/AshishNith/desk-studio" rel="noopener">GitHub</a>
+      <a class="btn small primary" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <span class="eyebrow">Safety and privacy</span>
+    <h1 style="margin-top:18px">Is Desk Studio safe?</h1>
+    <p class="lede" style="margin-top:26px">Desk Studio changes how Windows looks, so it touches things most programs don't. This page lists everything it does, so you can judge for yourself. The source is public, and you can build the installer yourself.</p>
+
+    <div class="prose">
+      <h2>Why Windows or your antivirus may warn you</h2>
+      <ul>
+        <li><b>"Windows protected your PC" (SmartScreen).</b> Windows warns about any download that few people have downloaded yet. It says nothing about what the file does. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li><b>The installer is not code-signed yet.</b> Until it is, Windows shows "Unknown publisher". Free code signing for open-source projects is planned.</li>
+        <li><b>Antivirus tools can be suspicious</b> of any app that starts PowerShell scripts without showing a window. Desk Studio does that, because it is written in PowerShell and WPF. If your antivirus flags a release, check the SHA-256 below, then <a href="https://github.com/AshishNith/desk-studio/issues" rel="noopener">report it</a> so we can send the file to the vendor as a false positive.</li>
+      </ul>
+
+      <h2>Check your download</h2>
+      <p>Every release lists a SHA-256 fingerprint (the <code>SHA256SUMS.txt</code> file next to the installer). To check yours, open PowerShell and run:</p>
+      <div class="code"><span class="p">&gt; </span>Get-FileHash .\DeskStudio-Setup-1.0.0.exe -Algorithm SHA256</div>
+      <p>The hash must match the one on the release page. If it doesn't, don't run the file.</p>
+
+      <h2>What it does on your PC</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Area</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Administrator rights</td><td>Never asked for. Everything is for your Windows user only.</td></tr>
+          <tr><td>Install location</td><td><code>%LOCALAPPDATA%\Programs\Desk Studio</code></td></tr>
+          <tr><td>Your settings</td><td><code>%APPDATA%\Desk Studio</code> (settings, layouts, notes, to-do, dock pins, logs). Nothing is uploaded.</td></tr>
+          <tr><td>Start at sign-in</td><td>One scheduled task named "Desk Studio" that runs as you, not as an administrator. Switch it off in the app (About) or delete it in Task Scheduler.</td></tr>
+          <tr><td>Start menu and Settings &gt; Apps</td><td>A Start menu shortcut and an Uninstall entry under <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\DeskStudio</code>.</td></tr>
+          <tr><td>Icon theme (optional)</td><td>Per-user registry keys under <code>HKCU</code> for folders, drives, This PC, the Recycle Bin and a few Windows-owned file types, plus the icon line in <code>desktop.ini</code> of six personal folders. The first time you apply it, every original value is saved in <code>icon-theme-backup.json</code>. Restore and Uninstall put them back. Icons of other apps are not touched.</td></tr>
+          <tr><td>Taskbar (optional)</td><td>Per-user taskbar options under <code>HKCU\...\Explorer\Advanced</code> and <code>...\Search</code> (alignment, size, search box and so on). The look (clear, tinted, frosted, acrylic) is drawn by a small background part that you can stop at any time. Stopping it brings the normal taskbar back.</td></tr>
+          <tr><td>Window effects (optional)</td><td>Glass for chosen apps and window animations use standard Windows APIs, including out-of-context <code>SetWinEventHook</code> listeners that only watch which window is in front, shown or minimized. It does not inject code into other programs.</td></tr>
+          <tr><td>Clipboard history (widget)</td><td>Kept in memory only, never written to disk, and copies from password managers are skipped. Closing the widgets erases it. You can switch the widget off in the dashboard.</td></tr>
+          <tr><td>Voice (Jarvis, optional)</td><td>Uses the speech engine built into Windows. The microphone is only used if you switch listening on.</td></tr>
+          <tr><td>Internet</td><td>Only the weather widget, which asks <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a> for the weather and for city search. It sends the city name you search for and the coordinates of the city you picked. No account, no tracking, no analytics, no crash reports.</td></tr>
+          <tr><td>What it never does</td><td>Install drivers, change the firewall or Windows Defender, run as administrator, upload your files or settings, or phone home.</td></tr>
+          <tr><td>What it reads</td><td>Basic system information for the widgets (processor name, memory and disk use, running processes, current wallpaper path) and the files you choose in the app, such as a wallpaper video or a logo.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>How to remove it completely</h2>
+      <p>Settings &gt; Apps &gt; Installed apps &gt; Desk Studio &gt; Uninstall. This stops every part, puts back the taskbar, animations, app glass and icon theme, removes the sign-in task, the shortcuts and the install folder. It asks before deleting your settings folder.</p>
+      <p>A running program cannot delete its own folder, so, like most installers, Uninstall first copies a small helper (a copy of <code>DeskStudio.exe</code>, about 36 KB) into <code>%TEMP%\DeskStudioUninstall-&lt;random&gt;</code> and runs it. When the uninstall has finished, the helper deletes the install folder. It deletes nothing if you cancel, if something fails, or if the folder is not a Desk Studio install. Windows clears the helper with your other temporary files.</p>
+
+      <h2>Privacy</h2>
+      <p>Desk Studio collects nothing and sends nothing to its authors. This website uses no cookies, trackers, analytics or third-party scripts, and it loads no outside fonts. It is hosted on GitHub Pages, and downloads are served by GitHub, which may keep ordinary server logs under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">its own privacy statement</a>.</p>
+
+      <h2>Found something wrong?</h2>
+      <p>For a security problem, please use GitHub's <a href="https://github.com/AshishNith/desk-studio/security/advisories/new" rel="noopener">private vulnerability report</a> instead of a public issue. For a bug or an antivirus false alarm, <a href="https://github.com/AshishNith/desk-studio/issues" rel="noopener">open an issue</a> with your Windows version and, for antivirus reports, the detection name and the file's SHA-256.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand"><img src="apple-touch-icon.png" width="30" height="30" alt="">Desk Studio</div>
+        <p>Make Windows yours.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/AshishNith/desk-studio" rel="noopener">GitHub</a>
+        <a href="https://github.com/AshishNith/desk-studio/releases" rel="noopener">Releases</a>
+        <a href="https://github.com/AshishNith/desk-studio/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/AshishNith/desk-studio/blob/main/LICENSE" rel="noopener">MIT license</a>
+      </nav>
+    </div>
+    <p class="legal">Desk Studio is an independent project and is not affiliated with or endorsed by Microsoft. Windows is a trademark of Microsoft Corporation. Weather data by <a href="https://open-meteo.com" rel="noopener">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>).</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Studio · Make Windows yours</title>
+<meta name="description" content="Desk Studio is a free, open-source Windows customizer: widgets, live wallpaper, icon theme, a styled taskbar, a Dock, window animations and glass. No account, no telemetry.">
+<link rel="canonical" href="https://ashishnith.github.io/desk-studio/">
+<meta name="theme-color" content="#07070a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Desk Studio">
+<meta property="og:title" content="Desk Studio · Make Windows yours">
+<meta property="og:description" content="Widgets, live wallpaper, icon theme, taskbar styling, Dock and window glass in one simple, free and open-source app for Windows.">
+<meta property="og:url" content="https://ashishnith.github.io/desk-studio/">
+<meta property="og:image" content="https://ashishnith.github.io/desk-studio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="img/desktop.webp" type="image/webp">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.remove('no-js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desk Studio","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 11","description":"A free, open-source Windows customizer: widgets, live wallpaper, icon theme, taskbar styling, Dock, window animations and glass.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","url":"https://ashishnith.github.io/desk-studio/"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Desk Studio, back to top"><img src="apple-touch-icon.png" width="30" height="30" alt="">Desk Studio</a>
+    <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#wallpaper">Wallpaper</a>
+      <a href="#taskbar">Taskbar</a>
+      <a href="#more">Features</a>
+      <a href="#safe">Safety</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/AshishNith/desk-studio" rel="noopener">GitHub</a>
+      <a class="btn small primary" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= hero ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="livebar rv" aria-hidden="true"><span class="dot"></span><span id="live-day">Sunday</span><b id="live-time">- 7:27 PM -</b></div>
+    <h1 class="rv" style="--d:.08s">Make Windows <em>yours.</em></h1>
+    <p class="lede rv" style="--d:.16s">Widgets, live wallpaper, icon themes, a styled taskbar, a Dock and glass windows. One simple app, with a live preview for every option.</p>
+    <div class="cta rv" style="--d:.24s">
+      <a class="btn primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download the beta</a>
+      <a class="btn" href="https://github.com/AshishNith/desk-studio" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>View on GitHub</a>
+    </div>
+    <p class="meta rv" style="--d:.3s"><span>Free</span><span>Open source</span><span>No account</span><span>Windows 11</span></p>
+
+    <div class="stage rv" style="--d:.2s" id="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="device" id="device">
+        <img src="img/desktop.webp" width="1536" height="864" alt="A Windows desktop with Desk Studio widgets: a large thin SUNDAY clock in the centre, surrounded by weather, calendar, to-do, notes, focus timer and network cards." fetchpriority="high">
+      </div>
+    </div>
+    <div class="pillbar rv" aria-label="What you can customize">
+      <span class="pill">Widgets</span><span class="pill">Live wallpaper</span><span class="pill">Icon theme</span><span class="pill">Taskbar</span><span class="pill">Dock</span><span class="pill">Window animations</span><span class="pill">App glass</span><span class="pill">Dynamic Island</span><span class="pill">Jarvis HUD</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= wallpaper ================= -->
+<section class="sec" id="wallpaper">
+  <div class="wrap split">
+    <div class="copy rv">
+      <span class="eyebrow">Live wallpaper</span>
+      <h2>A desktop that moves.</h2>
+      <p>Pick a scene and it plays quietly behind your widgets and windows. Your own wallpaper picture is never changed, and switching the scene off brings it straight back.</p>
+      <ul class="ticks">
+        <li><span><b>Night Camp</b>: stars, aurora and a campfire.</span></li>
+        <li><span><b>Flow</b>: soft drifting colour, in five colour sets.</span></li>
+        <li><span><b>Your video</b>: choose an MP4 or WMV and it loops, without sound.</span></li>
+        <li><span>Pauses itself when windows cover it.</span></li>
+      </ul>
+    </div>
+    <div class="rv" style="--d:.12s">
+      <div class="demo moving" id="wall-demo">
+        <img class="bg" id="wall-img" src="img/scene-nightcamp.webp" width="1920" height="1080" alt="Night Camp scene: aurora over a pine forest, a tent and a campfire." loading="lazy">
+        <div class="tag"><i></i><span id="wall-name">Night Camp</span></div>
+        <div class="clock-over" aria-hidden="true"><div class="d" id="wall-day">Sunday</div><div class="t" id="wall-time">- 7:27 PM -</div></div>
+      </div>
+      <div class="chooser" role="group" aria-label="Choose a scene">
+        <button class="chip" data-scene="nightcamp" aria-pressed="true"><img src="img/scene-nightcamp-thumb.webp" width="480" height="270" alt="" loading="lazy"><span>Night Camp</span></button>
+        <button class="chip" data-scene="midnight" aria-pressed="false"><img src="img/scene-flow-midnight-thumb.webp" width="480" height="270" alt="" loading="lazy"><span>Midnight</span></button>
+        <button class="chip" data-scene="aurora" aria-pressed="false"><img src="img/scene-flow-aurora-thumb.webp" width="480" height="270" alt="" loading="lazy"><span>Aurora</span></button>
+        <button class="chip" data-scene="ocean" aria-pressed="false"><img src="img/scene-flow-ocean-thumb.webp" width="480" height="270" alt="" loading="lazy"><span>Ocean</span></button>
+        <button class="chip" data-scene="sunset" aria-pressed="false"><img src="img/scene-flow-sunset-thumb.webp" width="480" height="270" alt="" loading="lazy"><span>Sunset</span></button>
+        <button class="chip" data-scene="mono" aria-pressed="false"><img src="img/scene-flow-mono-thumb.webp" width="480" height="270" alt="" loading="lazy"><span>Mono</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= taskbar ================= -->
+<section class="sec" id="taskbar">
+  <div class="wrap split flip">
+    <div class="rv">
+      <div class="demo" id="tb-demo" style="--tb-bg:transparent">
+        <img class="bg" src="img/scene-nightcamp.webp" width="1920" height="1080" alt="" loading="lazy">
+        <div class="tag"><span>Try it</span></div>
+        <div class="tb" id="tb" aria-hidden="true">
+          <div class="apps"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="tray"><div id="tb-time">7:27 PM</div><div id="tb-date">06-12-2026</div></div>
+        </div>
+      </div>
+      <div class="controls" aria-label="Taskbar controls">
+        <div>
+          <span class="ctl-label">Style</span>
+          <div class="seg" id="tb-style" role="group" aria-label="Style">
+            <button data-style="clear" aria-pressed="true">Clear</button>
+            <button data-style="tinted" aria-pressed="false">Tinted</button>
+            <button data-style="frosted" aria-pressed="false">Frosted</button>
+            <button data-style="acrylic" aria-pressed="false">Acrylic</button>
+          </div>
+        </div>
+        <div>
+          <span class="ctl-label">Colour</span>
+          <div class="swatches" id="tb-colors" role="group" aria-label="Colour">
+            <button class="sw" data-c="#000000" style="background:#000" aria-label="Black" aria-pressed="false"></button>
+            <button class="sw" data-c="#1a1a1f" style="background:#1a1a1f" aria-label="Charcoal" aria-pressed="true"></button>
+            <button class="sw" data-c="#232a3b" style="background:#232a3b" aria-label="Slate" aria-pressed="false"></button>
+            <button class="sw" data-c="#0f1e45" style="background:#0f1e45" aria-label="Navy" aria-pressed="false"></button>
+            <button class="sw" data-c="#301a45" style="background:#301a45" aria-label="Plum" aria-pressed="false"></button>
+            <button class="sw" data-c="#0f2b1f" style="background:#0f2b1f" aria-label="Forest" aria-pressed="false"></button>
+            <button class="sw" data-c="#8a8d99" style="background:#8a8d99" aria-label="Grey" aria-pressed="false"></button>
+            <button class="sw" data-c="#f2f2f5" style="background:#f2f2f5" aria-label="White" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div>
+          <label class="ctl-label" for="tb-strength">Colour strength <span id="tb-strength-v" style="color:#fff">40%</span></label>
+          <input id="tb-strength" type="range" min="0" max="100" value="40">
+        </div>
+        <p class="hint">A quick sketch of the real options. Desk Studio shows the same choices, with a preview on your own wallpaper.</p>
+      </div>
+    </div>
+    <div class="copy rv" style="--d:.12s">
+      <span class="eyebrow">Taskbar</span>
+      <h2>Your taskbar, your look.</h2>
+      <p>Give the Windows taskbar a style of its own and change how it is laid out. Changes apply straight away, and you never need to restart anything.</p>
+      <ul class="ticks">
+        <li><span>Clear, tinted, frosted or acrylic.</span></li>
+        <li><span>Eight colours and a strength slider.</span></li>
+        <li><span>Left or centred icons, the search box and the size.</span></li>
+        <li><span>Switch back to the normal taskbar while an app is maximized.</span></li>
+        <li><span>Switch it off and the normal Windows taskbar returns.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= dashboard ================= -->
+<section class="sec" id="dashboard">
+  <div class="wrap split">
+    <div class="copy rv">
+      <span class="eyebrow">One simple dashboard</span>
+      <h2>Everything in one place.</h2>
+      <p>Pick a look for your widgets, then switch on the parts you like. Each one has its own page with a live preview of what it will do, before it touches your desktop.</p>
+      <ul class="ticks">
+        <li><span>Three looks: Minimal, Glass and Jarvis HUD.</span></li>
+        <li><span>Weather, notes, to-do, focus timer, world clocks, countdown, clipboard and more.</span></li>
+        <li><span>Every part is a switch. Off means it stops and puts back what it changed.</span></li>
+      </ul>
+    </div>
+    <div class="rv" style="--d:.12s">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>Desk Studio</span></div>
+        <img src="img/dashboard-home.webp" width="1120" height="760" alt="The Desk Studio dashboard: a Good evening welcome, three look cards (Minimal, Glass, Jarvis HUD) and switches for live wallpaper, taskbar style, Dock and window animations." loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= icons ================= -->
+<section class="sec" id="icons">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Icon theme</span>
+      <h2>One consistent set of icons.</h2>
+      <p class="lede">Folders, drives, This PC, the Recycle Bin and everyday file types, redrawn in a single clean style. Choose from seven folder colours. Every original icon is saved first, so Restore puts them all back.</p>
+    </div>
+    <div class="panel rv" style="--d:.1s">
+      <img src="img/icons.webp" width="1102" height="756" alt="The Desk Studio icon theme: blue folders (plain, documents, downloads, pictures, music, videos, desktop, user), drives, a USB stick, the Recycle Bin, This PC, a network globe and file icons for TXT, ZIP, BAT, PS1, INI, REG and DLL." loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ================= more ================= -->
+<section class="sec" id="more">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">And much more</span>
+      <h2>Small touches that add up.</h2>
+    </div>
+    <div class="bento">
+      <article class="card c4 wide rv">
+        <h3>Menu bar and Control Center</h3>
+        <p>A slim bar across the top with a logo menu and a Control Center: Wi-Fi, Bluetooth, Focus, Night light, sound, display and now playing.</p>
+        <div class="vis"><div class="mini-shot"><img src="img/menubar-controlcenter.webp" width="1536" height="560" alt="The Desk Studio logo menu on the left and the Control Center on the right, drawn on a dark blue desktop." loading="lazy"></div></div>
+      </article>
+      <article class="card c2 jarvis-card rv" style="--d:.08s">
+        <h3>Jarvis HUD</h3>
+        <p>Glowing rings and an arc-reactor core for your widgets. Voice uses the speech engine built into Windows.</p>
+        <div class="vis"><img src="img/jarvis.webp" width="685" height="650" alt="A cyan Jarvis-style heads-up display with concentric rings, labelled System, World, Storage, Weather, Network and Media." loading="lazy"></div>
+      </article>
+
+      <article class="card c2 rv">
+        <h3>Dock</h3>
+        <p>A pinned-apps Dock at the bottom of the screen that magnifies as you move across it.</p>
+        <div class="vis"><div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </article>
+      <article class="card c2 rv" style="--d:.08s">
+        <h3>Window animations</h3>
+        <p>Genie, pop-in and zoom when windows open and minimize, at the speed you choose.</p>
+        <div class="vis"><div class="anim" aria-hidden="true"><div class="w"></div></div></div>
+      </article>
+      <article class="card c2 rv" style="--d:.16s">
+        <h3>App glass</h3>
+        <p>Acrylic or Mica behind the apps you pick, plus dark title bars. It never touches the apps themselves.</p>
+        <div class="vis"><div class="glass-mock" aria-hidden="true"><div class="g"></div></div></div>
+      </article>
+
+      <article class="card c3 wide rv">
+        <h3>Dynamic Island</h3>
+        <p>A pill at the top of the screen for the clock, battery, volume, copies and now playing, with quick actions when you open it.</p>
+        <div class="vis"><div class="island-mock" aria-hidden="true">
+          <div class="isl"><b>07:27</b><span class="bat">100%</span></div>
+          <div class="isl"><span>Volume</span><span class="bar"></span><b>62%</b></div>
+          <div class="isl"><span class="ok"></span><b>Copied</b><span class="muted">to clipboard</span></div>
+        </div></div>
+      </article>
+      <article class="card c3 wide rv" style="--d:.08s">
+        <h3>Only runs what you pick</h3>
+        <p>Each part is its own switch. Turn one off and it stops completely. Try it:</p>
+        <div class="vis">
+          <div class="toggles" id="toggles">
+            <button class="tg" role="switch" aria-checked="true"><span>Live wallpaper</span><i></i></button>
+            <button class="tg" role="switch" aria-checked="false"><span>Taskbar style</span><i></i></button>
+            <button class="tg" role="switch" aria-checked="true"><span>Dock</span><i></i></button>
+            <button class="tg" role="switch" aria-checked="false"><span>Window animations</span><i></i></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= trust ================= -->
+<section class="sec" id="safe">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Safety</span>
+      <h2>Made to be undone.</h2>
+      <p class="lede">Customizing Windows should never feel risky. Desk Studio is built so you can see what it does, and take it all back.</p>
+    </div>
+    <div class="trust">
+      <article class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>No administrator rights</h3>
+        <p>It installs and runs for your Windows user only. It never asks for admin access, and it doesn't touch drivers, the firewall or Windows Defender.</p>
+      </article>
+      <article class="card rv" style="--d:.08s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></div>
+        <h3>Everything can be undone</h3>
+        <p>What it changes is saved first. Switch a part off, restore your icons, or uninstall from Settings, and it puts back what it changed.</p>
+      </article>
+      <article class="card rv" style="--d:.16s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><path d="M12 19.5h.01"/><path d="M3 3l18 18"/></svg></div>
+        <h3>Nothing leaves your PC</h3>
+        <p>No account, no analytics, no crash reports. The only internet request is the weather widget asking Open-Meteo for the city you chose.</p>
+      </article>
+    </div>
+    <p class="note rv"><b>About the Windows warning.</b> Beta builds aren't code-signed yet, so Windows may say <b>"Unknown publisher"</b> or show a blue <b>"Windows protected your PC"</b> screen, and some antivirus tools are wary of any app that runs PowerShell scripts. Click <b>More info</b>, then <b>Run anyway</b>, and check the file's SHA-256 against the release page. <a href="safe.html">Read exactly what Desk Studio does on your PC →</a></p>
+  </div>
+</section>
+
+<!-- ================= open source ================= -->
+<section class="sec" id="source">
+  <div class="wrap split">
+    <div class="copy rv">
+      <span class="eyebrow">Open source</span>
+      <h2>Read every line.</h2>
+      <p>Desk Studio is MIT licensed and written in plain PowerShell, WPF and C#, so there is nothing hidden. Build the installer yourself on a clean Windows PC and compare it with the one we publish.</p>
+      <div class="cta" style="justify-content:flex-start;margin-top:30px">
+        <a class="btn" href="https://github.com/AshishNith/desk-studio" rel="noopener">Browse the source</a>
+        <a class="btn" href="https://github.com/AshishNith/desk-studio/issues" rel="noopener">Report a problem</a>
+      </div>
+    </div>
+    <div class="rv" style="--d:.12s">
+      <div class="code" id="code"><button class="copy-btn" id="copy" type="button">Copy</button><span class="c"># build the installer yourself</span><br><span class="p">&gt; </span>git clone https://github.com/AshishNith/desk-studio.git<br><span class="p">&gt; </span>cd desk-studio<br><span class="p">&gt; </span>powershell -ExecutionPolicy Bypass -File build.ps1<br><br><span class="c"># check a download against the published fingerprint</span><br><span class="p">&gt; </span>Get-FileHash .\DeskStudio-Setup-1.0.0.exe -Algorithm SHA256</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= download ================= -->
+<section class="sec" id="download">
+  <div class="wrap">
+    <div class="dl rv">
+      <span class="badge">Beta 1.0</span>
+      <h2>Make your desktop yours.</h2>
+      <p class="lede">Free, about 1.4 MB, and it installs for your Windows user only. It's an early beta: please tell us what breaks.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/AshishNith/desk-studio/releases/latest" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Download for Windows</a>
+        <a class="btn" href="https://github.com/AshishNith/desk-studio/releases" rel="noopener">All releases</a>
+      </div>
+      <ol class="steps">
+        <li><b>Download</b>Get DeskStudio-Setup from the latest release on GitHub.</li>
+        <li><b>Run it</b>If Windows warns you, choose More info, then Run anyway.</li>
+        <li><b>Open Desk Studio</b>Find it in the Start menu and switch on the parts you like.</li>
+      </ol>
+      <p class="sha">Windows 11 · built and tested on Windows 11, Windows 10 not tested yet · each release lists its SHA-256 fingerprint</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= faq ================= -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>Is Desk Studio really free?</summary><div class="ans">Yes. It is free and open source under the MIT license. There are no ads, no account and no paid tier.</div></details>
+      <details><summary>Windows or my antivirus warned me. Is that normal?</summary><div class="ans">For this beta, yes. The installer isn't code-signed yet, so Windows shows "Unknown publisher", and some antivirus tools distrust apps that run PowerShell scripts without a window. Check the file's SHA-256 against the one on the release page, and if your antivirus flags it, please report it. We send every release to the antivirus vendors as a false positive. <a href="safe.html">Here is everything the app does.</a></div></details>
+      <details><summary>Does it need administrator rights?</summary><div class="ans">No. It installs into your own user profile and only changes settings for your own Windows user.</div></details>
+      <details><summary>How do I undo everything?</summary><div class="ans">Switch a part off on the Home page and it puts back what it changed. The icon theme has its own Restore button, and Uninstall in Settings &gt; Apps removes the app and puts the taskbar, animations, app glass and original icons back.</div></details>
+      <details><summary>Will it slow my PC down?</summary><div class="ans">Each part runs only when its switch is on, and the live wallpaper pauses while windows cover it. Switch off anything you don't use. This is a beta, so if something feels heavy, tell us which part.</div></details>
+      <details><summary>Which versions of Windows does it work on?</summary><div class="ans">It was built and tested on Windows 11. Windows 10 hasn't been tested yet, so some parts may not look or work the same there.</div></details>
+      <details><summary>Does it collect any data?</summary><div class="ans">No. There is no account, no analytics and no crash reporting. The weather widget asks <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a> for the forecast of the city you chose, and that is the only internet request. Your settings stay in <code>%APPDATA%\Desk Studio</code>.</div></details>
+      <details><summary>Can I use my own video as a wallpaper?</summary><div class="ans">Yes. Choose "Your video" on the Wallpaper page and pick an MP4 or WMV file. It loops without sound.</div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand"><img src="apple-touch-icon.png" width="30" height="30" alt="">Desk Studio</div>
+        <p>Make Windows yours.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://github.com/AshishNith/desk-studio" rel="noopener">GitHub</a>
+        <a href="https://github.com/AshishNith/desk-studio/releases" rel="noopener">Releases</a>
+        <a href="https://github.com/AshishNith/desk-studio/issues" rel="noopener">Issues</a>
+        <a href="safe.html">Is it safe?</a>
+        <a href="https://github.com/AshishNith/desk-studio/blob/main/LICENSE" rel="noopener">MIT license</a>
+      </nav>
+    </div>
+    <p class="legal">Desk Studio is an independent project and is not affiliated with or endorsed by Microsoft. Windows is a trademark of Microsoft Corporation. Weather data by <a href="https://open-meteo.com" rel="noopener">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>). This website uses no cookies, trackers or third-party scripts.</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
