@@ -3,7 +3,7 @@
 #   build.ps1 -SkipAssets     do not redraw the icon and the wallpaper pictures
 # Only program files go in. Your own data stays out: settings, layouts, notes, to-do, weather, dock pins, logs, previews,
 # backups, your logo and the icon-theme backup.
-param([string]$Version = '1.0.0', [switch]$SkipAssets)
+param([string]$Version = '1.0.1', [switch]$SkipAssets)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $csc = Join-Path $env:windir 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'

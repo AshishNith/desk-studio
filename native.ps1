@@ -4,7 +4,7 @@
 # ---- where things live. Installed (app.json says so): program in %LOCALAPPDATA%\Programs\<name>, your settings in %APPDATA%\<name>.
 #      Run from a plain folder (development copy): settings sit next to the scripts, as before.
 $AppDir = $PSScriptRoot
-$AppInfo = @{ Name = 'Desk Studio'; Version = '1.0.0'; Installed = $false; Publisher = 'Desk Studio' }
+$AppInfo = @{ Name = 'Desk Studio'; Version = '1.0.1'; Installed = $false; Publisher = 'Desk Studio' }
 $appJson = Join-Path $AppDir 'app.json'
 if (Test-Path $appJson) { try { $j = Get-Content $appJson -Raw | ConvertFrom-Json; foreach ($p in $j.PSObject.Properties) { $AppInfo[$p.Name] = $p.Value } } catch { } }
 $DataDir = $(if ($AppInfo.Installed) { Join-Path ([Environment]::GetFolderPath('ApplicationData')) $AppInfo.Name } else { $AppDir })
