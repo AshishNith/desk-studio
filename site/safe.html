@@ -6,8 +6,8 @@
 <title>Is Desk Studio safe? · Desk Studio</title>
 <meta name="description" content="Everything Desk Studio does on your PC: no administrator rights, no telemetry, every change reversible. How to check your download, and why Windows or your antivirus may warn you.">
 <link rel="canonical" href="https://ashishnith.github.io/desk-studio/safe.html">
-<meta name="theme-color" content="#07070a">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#eef1f4">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Desk Studio">
 <meta property="og:title" content="Is Desk Studio safe?">
@@ -41,23 +41,23 @@
 <main id="main" class="page">
   <div class="wrap">
     <span class="eyebrow">Safety and privacy</span>
-    <h1 style="margin-top:18px">Is Desk Studio safe?</h1>
+    <h1 class="bl" style="margin-top:18px">Is Desk Studio safe?</h1>
     <p class="lede" style="margin-top:26px">Desk Studio changes how Windows looks, so it touches things most programs don't. This page lists everything it does, so you can judge for yourself. The source is public, and you can build the installer yourself.</p>
 
     <div class="prose">
-      <h2>Why Windows or your antivirus may warn you</h2>
+      <h2 class="bl">Why Windows or your antivirus may warn you</h2>
       <ul>
         <li><b>"Windows protected your PC" (SmartScreen).</b> Windows warns about any download that few people have downloaded yet. It says nothing about what the file does. Click <b>More info</b>, then <b>Run anyway</b>.</li>
         <li><b>The installer is not code-signed yet.</b> Until it is, Windows shows "Unknown publisher". Free code signing for open-source projects is planned.</li>
         <li><b>Antivirus tools can be suspicious</b> of any app that starts PowerShell scripts without showing a window. Desk Studio does that, because it is written in PowerShell and WPF. If your antivirus flags a release, check the SHA-256 below, then <a href="https://github.com/AshishNith/desk-studio/issues" rel="noopener">report it</a> so we can send the file to the vendor as a false positive.</li>
       </ul>
 
-      <h2>Check your download</h2>
+      <h2 class="bl">Check your download</h2>
       <p>Every release lists a SHA-256 fingerprint (the <code>SHA256SUMS.txt</code> file next to the installer). To check yours, open PowerShell and run:</p>
       <div class="code"><span class="p">&gt; </span>Get-FileHash .\DeskStudio-Setup-1.0.0.exe -Algorithm SHA256</div>
       <p>The hash must match the one on the release page. If it doesn't, don't run the file.</p>
 
-      <h2>What it does on your PC</h2>
+      <h2 class="bl">What it does on your PC</h2>
       <div class="tablewrap"><table>
         <thead><tr><th>Area</th><th>What happens</th></tr></thead>
         <tbody>
@@ -77,14 +77,14 @@
         </tbody>
       </table></div>
 
-      <h2>How to remove it completely</h2>
+      <h2 class="bl">How to remove it completely</h2>
       <p>Settings &gt; Apps &gt; Installed apps &gt; Desk Studio &gt; Uninstall. This stops every part, puts back the taskbar, animations, app glass and icon theme, removes the sign-in task, the shortcuts and the install folder. It asks before deleting your settings folder.</p>
       <p>A running program cannot delete its own folder, so, like most installers, Uninstall first copies a small helper (a copy of <code>DeskStudio.exe</code>, about 36 KB) into <code>%TEMP%\DeskStudioUninstall-&lt;random&gt;</code> and runs it. When the uninstall has finished, the helper deletes the install folder. It deletes nothing if you cancel, if something fails, or if the folder is not a Desk Studio install. Windows clears the helper with your other temporary files.</p>
 
-      <h2>Privacy</h2>
+      <h2 class="bl">Privacy</h2>
       <p>Desk Studio collects nothing and sends nothing to its authors. This website uses no cookies, trackers, analytics or third-party scripts, and it loads no outside fonts. It is hosted on GitHub Pages, and downloads are served by GitHub, which may keep ordinary server logs under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">its own privacy statement</a>.</p>
 
-      <h2>Found something wrong?</h2>
+      <h2 class="bl">Found something wrong?</h2>
       <p>For a security problem, please use GitHub's <a href="https://github.com/AshishNith/desk-studio/security/advisories/new" rel="noopener">private vulnerability report</a> instead of a public issue. For a bug or an antivirus false alarm, <a href="https://github.com/AshishNith/desk-studio/issues" rel="noopener">open an issue</a> with your Windows version and, for antivirus reports, the detection name and the file's SHA-256.</p>
     </div>
   </div>

@@ -54,27 +54,32 @@ foreach ($spec in @(@('apple-touch-icon.png', 180), @('favicon-32.png', 32), @('
     $c.Bmp.Save((Join-Path $site $spec[0]), [Drawing.Imaging.ImageFormat]::Png); $c.G.Dispose(); $c.Bmp.Dispose()
 }
 
-# ---- share picture, 1200x630
+# ---- share picture, 1200x630 (light, like the website)
 $c = New-Canvas 1200 630; $g = $c.G
-$g.Clear([Drawing.Color]::FromArgb(255, 8, 8, 10))
-$bgSrc = Join-Path $root 'assets\wall-flow-midnight.png'
-if (Test-Path $bgSrc) {
-    $bg = [Drawing.Image]::FromFile($bgSrc)
-    $g.DrawImage($bg, 0, 0, 1200, 675); $bg.Dispose()
+$g.Clear([Drawing.Color]::FromArgb(255, 238, 241, 244))
+# two soft colour washes
+foreach ($w in @(@(980, 120, 520, 120, 106, 76, 255), @(160, 520, 520, 110, 70, 170, 255))) {
+    $path = New-Object Drawing.Drawing2D.GraphicsPath; $path.AddEllipse($w[0] - $w[2] / 2, $w[1] - $w[2] / 2, $w[2], $w[2])
+    $pb = New-Object Drawing.Drawing2D.PathGradientBrush $path
+    $pb.CenterColor = [Drawing.Color]::FromArgb($w[3], $w[4], $w[5], $w[6]); $pb.SurroundColors = @([Drawing.Color]::FromArgb(0, $w[4], $w[5], $w[6]))
+    $g.FillPath($pb, $path)
 }
-$shade = New-Object Drawing.Drawing2D.LinearGradientBrush (New-Object Drawing.Point 0, 0), (New-Object Drawing.Point 0, 630), ([Drawing.Color]::FromArgb(120, 8, 8, 10)), ([Drawing.Color]::FromArgb(235, 8, 8, 10))
-$g.FillRectangle($shade, 0, 0, 1200, 630)
-Draw-Mark $g 552 96 96
-$white = [Drawing.Brushes]::White
-$muted = New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(255, 170, 170, 180))
-$f1 = New-Object Drawing.Font 'Segoe UI Light', 66, ([Drawing.FontStyle]::Regular), ([Drawing.GraphicsUnit]::Pixel)
+# white card
+$card = Get-RoundRect 60 60 1080 510 44
+$g.FillPath([Drawing.Brushes]::White, $card)
+$g.DrawPath((New-Object Drawing.Pen ([Drawing.Color]::FromArgb(30, 15, 23, 42)), 2), $card)
+Draw-Mark $g 552 112 96
+$ink = New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(255, 11, 12, 16))
+$accent = New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(255, 106, 76, 255))
+$muted = New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(255, 93, 100, 114))
+$f1 = New-Object Drawing.Font 'Segoe UI Semibold', 84, ([Drawing.FontStyle]::Regular), ([Drawing.GraphicsUnit]::Pixel)
 $f2 = New-Object Drawing.Font 'Segoe UI', 30, ([Drawing.FontStyle]::Regular), ([Drawing.GraphicsUnit]::Pixel)
 $f3 = New-Object Drawing.Font 'Segoe UI Semibold', 19, ([Drawing.FontStyle]::Regular), ([Drawing.GraphicsUnit]::Pixel)
-Draw-Spaced $g 'DESK STUDIO' $f1 $white 600 232 14
 $fmt = New-Object Drawing.StringFormat; $fmt.Alignment = 'Center'
-$g.DrawString('Make Windows yours.', $f2, $muted, (New-Object Drawing.RectangleF 0, 342, 1200, 50), $fmt)
-Draw-Spaced $g 'WIDGETS   -   LIVE WALLPAPER   -   ICONS   -   TASKBAR   -   DOCK' $f3 $muted 600 520 3
-$g.DrawString('Free and open source', $f3, $white, (New-Object Drawing.RectangleF 0, 560, 1200, 30), $fmt)
+$g.DrawString('Desk Studio', $f1, $ink, (New-Object Drawing.RectangleF 0, 232, 1200, 110), $fmt)
+$g.DrawString('Make Windows yours.', $f2, $accent, (New-Object Drawing.RectangleF 0, 350, 1200, 50), $fmt)
+Draw-Spaced $g 'WIDGETS   -   LIVE WALLPAPER   -   ICONS   -   TASKBAR   -   DOCK' $f3 $muted 600 450 3
+$g.DrawString('Free and open source', $f3, $ink, (New-Object Drawing.RectangleF 0, 500, 1200, 30), $fmt)
 $enc = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
 $ep = New-Object Drawing.Imaging.EncoderParameters 1; $ep.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 90L
 $c.Bmp.Save((Join-Path $site 'og.jpg'), $enc, $ep); $g.Dispose(); $c.Bmp.Dispose()

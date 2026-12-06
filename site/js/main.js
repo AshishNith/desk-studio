@@ -29,8 +29,28 @@
     $$('#links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }); });
   }
 
+  /* ---- headlines: wrap every word so it can sharpen into place ---- */
+  var bl = $$('.bl');
+  if (!reduce) {
+    var n = 0;
+    var split = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', n++); s.textContent = part; frag.appendChild(s);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1) { split(c); }
+      });
+    };
+    bl.forEach(function (h) { n = 0; split(h); });
+  }
+
   /* ---- reveal on scroll ---- */
-  var rv = $$('.rv');
+  var rv = $$('.rv').concat(bl);
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
@@ -47,6 +67,44 @@
       device.style.transform = 'rotateY(' + (x * 5).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg)';
     });
     stage.addEventListener('pointerleave', function () { device.style.transform = ''; });
+  }
+
+  /* ---- hero tiles drift away as you scroll ---- */
+  var hero = $('#top');
+  if (hero && !reduce) {
+    var raf = 0;
+    window.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = 0; hero.style.setProperty('--sy', Math.min(window.scrollY, 700)); });
+    }, { passive: true });
+  }
+
+  /* ---- the five parts, as tilted tiles ---- */
+  var fan = $('#fan');
+  if (fan) {
+    var tiles = $$('.ft', fan), cap = $('#fan-cap'), fname = $('#fan-name'), fdesc = $('#fan-desc');
+    var cur = 2, paused = false, timer = 0;
+    var show = function (i) {
+      cur = i;
+      tiles.forEach(function (t, k) { t.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      cap.classList.add('swap');
+      setTimeout(function () { fname.textContent = tiles[i].dataset.name; fdesc.textContent = tiles[i].dataset.desc; cap.classList.remove('swap'); }, reduce ? 0 : 220);
+    };
+    tiles.forEach(function (t, k) {
+      t.addEventListener('click', function () { if (k !== cur) show(k); });
+      t.addEventListener('mouseenter', function () { paused = true; });
+      t.addEventListener('mouseleave', function () { paused = false; });
+      t.addEventListener('focus', function () { paused = true; });
+      t.addEventListener('blur', function () { paused = false; });
+    });
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          clearInterval(timer);
+          if (e.isIntersecting) timer = setInterval(function () { if (!paused && !document.hidden) show((cur + 1) % tiles.length); }, 3200);
+        });
+      }, { threshold: 0.4 }).observe(fan);
+    }
   }
 
   /* ---- wallpaper scenes ---- */
