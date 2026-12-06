@@ -40,6 +40,8 @@ The hash must match the one on the release page. If it doesn't, don't run the fi
 
 Settings > Apps > Installed apps > Desk Studio > Uninstall. This stops every part, puts back the taskbar, animations, app glass and icon theme, removes the sign-in task, the shortcuts and the install folder. It asks before deleting your settings folder.
 
+A running program cannot delete its own folder, so, like most installers, Uninstall first copies a small helper (a copy of `DeskStudio.exe`, about 36 KB) into `%TEMP%\DeskStudioUninstall-<random>` and runs it. When the uninstall has finished, the helper deletes the install folder. It deletes nothing if you cancel, if something fails, or if the folder is not a Desk Studio install. Windows clears the helper with your other temporary files.
+
 ## Found something wrong?
 
 Please report it, privately for security problems. See [SECURITY.md](../SECURITY.md).

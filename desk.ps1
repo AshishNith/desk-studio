@@ -130,7 +130,7 @@ if ($Uninstall) {
     Add-Type -AssemblyName PresentationFramework
     if (-not $Quiet) {
         $a = [Windows.MessageBox]::Show("Remove $($AppInfo.Name) from this PC?`n`nEverything it changed is put back first: taskbar, window animations, app glass and the icon theme.", "Uninstall $($AppInfo.Name)", 'YesNo', 'Question')
-        if ($a -ne 'Yes') { return }
+        if ($a -ne 'Yes') { exit 2 }      # 2 = cancelled: the launcher then deletes nothing
     }
     foreach ($n in $parts.Keys) { Stop-Part $n }
     [void](Wait-Gone @($parts.Keys) 12)
@@ -145,14 +145,11 @@ if ($Uninstall) {
     if (Test-Path $uninstKey) { Remove-Item $uninstKey -Recurse -Force }
     $keep = $true
     if (-not $Quiet) { $keep = ([Windows.MessageBox]::Show("Keep your settings (widget layout, notes, to-do, weather city) in case you install again?", "Uninstall $($AppInfo.Name)", 'YesNo', 'Question') -eq 'Yes') }
-    # the program folder is removed a few seconds after this window closes (a running file cannot delete itself)
-    if ($AppInfo.Installed) {
-        $cmd = 'ping -n 4 127.0.0.1 >nul & rmdir /s /q "' + $AppDir + '"'
-        if (-not $keep) { $cmd += ' & rmdir /s /q "' + $DataDir + '"' }
-        $psi = New-Object Diagnostics.ProcessStartInfo 'cmd.exe', ('/c ' + $cmd); $psi.CreateNoWindow = $true; $psi.UseShellExecute = $false; $psi.WorkingDirectory = $env:TEMP
-        [void][Diagnostics.Process]::Start($psi)
-    }
     if (-not $Quiet) { [void][Windows.MessageBox]::Show("$($AppInfo.Name) has been removed.", "Uninstall $($AppInfo.Name)") }
-    return
+    # This script cannot delete the folder it runs from. DeskStudio.exe --uninstall runs it from a temporary copy and, when this
+    # script ends, reads the exit code: 20 = remove the program folder, 21 = remove it and the settings folder too, 0 = remove nothing
+    # (a copy run from the source folder), 2 = cancelled.
+    if ($AppInfo.Installed) { exit $(if ($keep) { 20 } else { 21 }) }
+    exit 0
 }
 'Use -Open, -Startup, -Restart, -StopAll, -Install or -Uninstall.'
