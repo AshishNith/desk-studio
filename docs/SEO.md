@@ -11,6 +11,10 @@ What is already done on the website, and what only you can do. Nobody can promis
 - Internal links between all pages, descriptive alt text, no render-blocking scripts or fonts, a small page weight.
 - GitHub repository description, website link and topics set, so the repository can rank too.
 
+## Known limit of the free address
+
+The site lives under `/desk-studio/` on `ashishnith.github.io`. Search engines read `robots.txt` only at the root of a host, so the `robots.txt` in `site/` is not read (a missing file means "crawl everything", which is fine). Submit the sitemap by hand in Search Console and Bing instead of relying on the `Sitemap:` line. A custom domain removes this limit and is the best long-term step.
+
 ## Keyword map
 
 | Page | Main search |
@@ -37,6 +41,7 @@ What is already done on the website, and what only you can do. Nobody can promis
 
 ## Keep it going
 
+- The guide pages are short (300 to 550 words). Add real detail where readers ask for it (screenshots, steps, a comparison once there are measured numbers) before adding more pages.
 - Add a new guide page only when there is a real question to answer. Thin or copied pages hurt.
 - When the app changes, update the pages, `softwareVersion` in the JSON-LD and the `lastmod` dates in `sitemap.xml`.
 - Check Search Console after 2 to 4 weeks: which searches show the site, which pages are indexed, and what to write next.
